@@ -1,5 +1,5 @@
 import { EMOTIONS } from "./vision.js";
-import { Iris } from "./iris.js";
+import { Iris, swing } from "./iris.js";
 import { cameras, help, openCamera, permission, play } from "./camera.js";
 
 const $ = (id) => document.getElementById(id);
@@ -8,18 +8,40 @@ const COLORS = { angry: "#ef4444", disgust: "#84cc16", fear: "#a78bfa", happy: "
 const LOOK = 480; // longest side of the frames sent to the networks
 const PHOTO = 1280;
 const HISTORY = 30000;
-const OPEN = 700, CLOSE = 500; // the lens, in ms; style.css hides it after OPEN
+const OPEN = 950, CLOSE = 650; // the lens, in ms
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
 const video = $("video"), img = $("photo"), stage = $("stage"), overlay = $("overlay"), pen = overlay.getContext("2d");
 const grab = document.createElement("canvas"), hand = grab.getContext("2d", { willReadFrequently: true });
-const SHUT = 1, AJAR = 30, WIDE = 112;
-/* The lens over the picture. Shut, all of it fits in the stage. As it opens it also comes closer, until its rim is outside the stage. */
-let near = 1;
-const lens = new Iris($("lens"), SHUT, { gap: 0 }, (hole) => {
-  const t = Math.max(0, (hole - AJAR) / (WIDE - AJAR));
-  $("lens").style.transform = `rotate(${((hole - SHUT) * 0.5).toFixed(2)}deg) scale(${(1 + (near - 1) * t * t).toFixed(3)})`;
-});
+const SHUT = 0, WIDE = 1;
+/* The lens in front of the picture: its blades fill the whole stage, whatever its shape. 0 is shut, 1 is open past the corners. */
+const lens = new Iris($("lens"), SHUT, { size: 0, gap: 0, twist: calm.matches ? 0 : 0.9 }, (hole) => { $("lensBox").style.visibility = hole === WIDE ? "hidden" : ""; });
+let ajar = 0.3;
+function fitLens() {
+  const w = stage.clientWidth, h = stage.clientHeight, corner = Math.hypot(w, h) / 2;
+  if (!corner) return;
+  $("lens").setAttribute("viewBox", `${-w / 2} ${-h / 2} ${w} ${h}`);
+  Object.assign(lens.options, { unit: corner * 1.13, rim: corner * 1.3 });
+  ajar = (Math.min(w, h) * 0.36) / lens.options.unit;
+  lens.set(lens.hole);
+}
+new ResizeObserver(fitLens).observe(stage);
+
+/** While the camera is off, the lens opens a little on a dim light and shuts again. */
+let peeking = 0;
+function peek(wait) {
+  clearTimeout(peeking);
+  peeking = setTimeout(() => {
+    if (mode !== "live" || !(state === "off" || state === "problem")) return;
+    lens.to(ajar, 1100, swing);
+    peeking = setTimeout(() => {
+      if (state !== "off" && state !== "problem") return;
+      lens.to(SHUT, 1100, swing);
+      peek(calm.matches ? 10000 : 4500);
+    }, 1300);
+  }, wait);
+}
+if (matchMedia("(hover: hover)").matches) stage.addEventListener("pointerenter", () => { if (lens.hole === SHUT) peek(0); });
 const still = $("still"), mood = new Iris($("mood"), 50, { gap: 7 });
 const rows = EMOTIONS.map((e) => { const r = document.querySelector(`[data-emotion=${e}]`); return { row: r, bar: r.querySelector(".fill"), value: r.querySelector(".value") }; });
 
@@ -150,14 +172,14 @@ async function offerCameras(current) {
 /** The lens closes over the last picture. The camera is already off by then, and the picture is wiped once the lens is shut. */
 let wipe = 0;
 function keepLast() {
-  if (calm.matches || document.hidden || !video.videoWidth) return;
+  if (document.hidden || !video.videoWidth) return;
   still.width = video.videoWidth;
   still.height = video.videoHeight;
   still.classList.toggle("mirror", mirrored);
   still.getContext("2d").drawImage(video, 0, 0);
   still.hidden = false;
   clearTimeout(wipe);
-  wipe = setTimeout(forgetLast, CLOSE);
+  wipe = setTimeout(forgetLast, CLOSE + 60);
   $("cover").animate([{ opacity: 0 }, { opacity: 0, offset: 0.5 }, { opacity: 1 }], CLOSE);
 }
 function forgetLast() { clearTimeout(wipe); still.hidden = true; still.width = still.height = 0; }
@@ -171,9 +193,9 @@ function setState(s) {
   $("start").disabled = busyNow;
   $("cover").hidden = s === "live" || mode === "photo";
   if (s === "live" || mode === "photo") forgetLast();
-  const w = stage.clientWidth, h = stage.clientHeight;
-  near = Math.max(1, Math.hypot(w, h) / (Math.min(w, h) * 0.8)); // the opening then reaches the corners
-  if (s === "live") lens.to(WIDE, OPEN); else lens.to(s === "asking" ? AJAR : SHUT, CLOSE);
+  clearTimeout(peeking);
+  if (s === "live") lens.to(WIDE, OPEN, swing); else lens.to(s === "asking" ? ajar : SHUT, CLOSE, swing);
+  if (s === "off" || s === "problem") peek(1200);
   const status = { off: "Camera off", asking: "Waiting for the camera", live: "Live", paused: "Paused", problem: ["blocked", "dismissed", "system"].includes(trouble?.kind) ? "Not allowed" : "No camera" }[s];
   $("status").textContent = mode === "photo" ? "Photo" : status;
 

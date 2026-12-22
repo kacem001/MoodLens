@@ -40,7 +40,10 @@ img { height: auto; }
 .site { position: sticky; z-index: 50; top: 0; padding-top: env(safe-area-inset-top); background: rgb(7 11 22 / .96); border-bottom: 1px solid var(--line); }
 .site .wrap { display: flex; align-items: center; gap: 24px; height: var(--bar); }
 .brand { display: flex; align-items: center; gap: 12px; margin-right: auto; text-decoration: none; font: 800 1.25rem/1.1 Sora, sans-serif; letter-spacing: -.02em; }
-.brand img, #logo { width: 40px; height: 40px; }
+.mark { width: 40px; height: 40px; }
+.brand .word { white-space: nowrap; }
+.brand .o { display: inline-block; width: .8em; height: .8em; margin: 0 .03em; vertical-align: -.11em; }
+.hear { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .brand small { display: block; margin-top: 4px; font: 500 .75rem/1 Inter, sans-serif; letter-spacing: 0; color: var(--soft); }
 .links { display: flex; gap: 4px; }
 .links a { padding: 10px 16px; border-radius: 999px; color: var(--soft); font-weight: 600; font-size: .9375rem; text-decoration: none; }
@@ -76,13 +79,12 @@ img { height: auto; }
 .controls select { max-width: 220px; padding: 0 12px; }
 .hint { position: absolute; z-index: 2; left: 50%; bottom: 20px; translate: -50% 0; padding: 9px 18px; border-radius: 999px; background: rgb(7 11 22 / .86); font-weight: 600; white-space: nowrap; }
 .cover { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; padding: 56px 24px 24px; text-align: center; overflow-y: auto; }
-#lens { position: absolute; z-index: 1; left: 50%; top: 50%; width: min(100cqw, 100cqh); max-width: none; aspect-ratio: 1; overflow: visible; translate: -50% -50%; pointer-events: none; }
-.lensBox { position: absolute; inset: 0; container-type: size; overflow: hidden; pointer-events: none; }
-#lens path { fill: #0e1629; stroke: #02050c; stroke-width: 1.4; stroke-linejoin: round; }
-#lens .rim { fill: none; stroke: #1c2740; stroke-width: 3; }
-#lens .around { fill: #02050c; stroke: none; }
-[data-state=live] .lensBox { visibility: hidden; transition: visibility 0s .7s; }
-[data-state=photo] .lensBox { visibility: hidden; }
+.lensBox { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.lensBox::after { content: ""; position: absolute; inset: 0; border-radius: 18px 18px 0 0; box-shadow: inset 0 0 0 2px #263556, inset 0 0 0 8px #070c18, inset 0 0 0 9px #1a2440; }
+#lens { width: 100%; height: 100%; max-width: none; }
+#lens path { stroke: #02050c; stroke-width: 2; stroke-linejoin: round; }
+[data-state=live] .light, #still:not([hidden]) ~ .lensBox .light { visibility: hidden; }
+[data-state=photo] .lensBox { display: none; }
 .cover { z-index: 2; }
 .cover h2 { font-size: 1.5rem; }
 .cover p { margin-top: 8px; max-width: 44ch; color: #b9c2d6; text-wrap: balance; }
@@ -266,7 +268,7 @@ img { height: auto; }
   :root { --bar: 58px; }
   .wrap { padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
   .site .wrap { gap: 10px; }
-  .brand img, #logo { width: 34px; height: 34px; }
+  .mark { width: 34px; height: 34px; }
   #menu { display: grid; }
   .links { position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; padding: 8px 12px 14px; background: #0a0f1c; border-bottom: 1px solid var(--line); visibility: hidden; opacity: 0; transform: translateY(-8px); transition: opacity .16s, transform .16s var(--ease), visibility 0s .16s; }
   .links.open { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
@@ -336,7 +338,7 @@ img { height: auto; }
 @media (max-height: 500px) and (orientation: landscape) {
   :root { --bar: 48px; }
   .site { position: static; }
-  .brand img, #logo { width: 32px; height: 32px; }
+  .mark { width: 32px; height: 32px; }
   .brand small { display: none; }
   .btn.donate, #menu { min-height: 40px; height: 40px; }
   .app { position: relative; grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(270px, 38%); height: calc(100svh - var(--bar)); min-height: 250px; padding-block: 8px; }

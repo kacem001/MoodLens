@@ -1,19 +1,21 @@
 /* The moving logo, the menu on phones, and the copy button on the contact page. */
-import { Iris } from "./iris.js";
+import { Iris, O, swing } from "./iris.js";
 
-const mark = document.getElementById("logo"), REST = 44;
-const logo = new Iris(mark, REST, { gap: 9 }, (hole) => { mark.style.transform = `rotate(${((hole - REST) * 1.3).toFixed(2)}deg)`; });
-let later = 0;
-/** The logo closes and opens again, like a lens taking a picture. */
-function click() {
-  clearTimeout(later);
-  logo.to(8, 380);
-  later = setTimeout(() => { logo.to(REST, 720); later = setTimeout(click, 6000); }, 400);
-}
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  later = setTimeout(click, 600);
-  if (matchMedia("(hover: hover)").matches) mark.closest("a").addEventListener("pointerenter", click);
-  document.addEventListener("visibilitychange", () => { clearTimeout(later); if (!document.hidden) later = setTimeout(click, 1500); });
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, REST = 44;
+/** The logo closes and opens like a camera taking a picture, and the two o's blink with it. */
+for (const brand of document.querySelectorAll(".brand")) {
+  const mark = brand.querySelector(".mark"), eyes = [...brand.querySelectorAll(".o")];
+  const parts = [[new Iris(mark, REST, {}, (hole) => { if (!calm) mark.style.transform = `rotate(${((hole - REST) * 2.4).toFixed(2)}deg)`; }), REST], ...eyes.map((e) => [new Iris(e, O.hole, O), O.hole])];
+  let timer = 0, seen = false;
+  const shoot = () => {
+    clearTimeout(timer);
+    if (!seen || document.hidden) return;
+    for (const [iris] of parts) iris.to(6, 420, swing);
+    timer = setTimeout(() => { for (const [iris, rest] of parts) iris.to(rest, 800); timer = setTimeout(shoot, 3200); }, 520);
+  };
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; clearTimeout(timer); if (seen) timer = setTimeout(shoot, 700); }).observe(brand);
+  document.addEventListener("visibilitychange", () => { clearTimeout(timer); if (!document.hidden) timer = setTimeout(shoot, 1000); });
+  if (matchMedia("(hover: hover)").matches) brand.addEventListener("pointerenter", shoot);
 }
 
 const menu = document.getElementById("menu"), links = document.getElementById("links");

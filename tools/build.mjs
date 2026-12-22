@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { build } from "esbuild";
+import { O, blades } from "../src/iris.js";
 
 const ORIGIN = process.env.SITE || "https://moodlens-mu.vercel.app";
 const root = path.resolve(import.meta.dirname, ".."), at = (...p) => path.join(root, ...p), read = (...p) => fs.readFileSync(at(...p), "utf8");
@@ -21,9 +22,14 @@ for (const f of ["tfjs-backend-wasm.wasm", "tfjs-backend-wasm-simd.wasm"]) fs.co
 const NAMES = ["angry", "disgust", "fear", "happy", "sad", "surprise", "neutral"], title = (n) => n[0].toUpperCase() + n.slice(1);
 const COLORS = ["#ef4444", "#84cc16", "#a78bfa", "#facc15", "#60a5fa", "#f472b6", "#94a3b8"];
 const icon = (n) => `<svg class="i" aria-hidden="true"><use href="/icons/icons.svg#${n}"/></svg>`;
-const iris = (id) => `<svg id="${id}" viewBox="0 0 256 256">${COLORS.map((c) => (id === "mood" ? `<path fill="${c}" opacity=".2"/>` : "<path/>")).join("")}${id === "lens" ? '<path class="around" fill-rule="evenodd" d="M-2000-2000H2256V2256H-2000ZM128 12a116 116 0 1 0 0 232a116 116 0 1 0 0-232Z"/><circle class="rim" cx="128" cy="128" r="120"/>' : ""}</svg>`;
-/* The logo is in the page, not in an image, so that site.js can move its blades. */
-const logo = () => read("public/icons/logo.svg").trim().replace(/<title>.*?<\/title>/, "").replace("<svg ", '<svg id="logo" aria-hidden="true" ');
+const iris = (id) => (id === "lens"
+  ? `<svg id="lens"><defs><linearGradient id="blade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1b2745"/><stop offset="1" stop-color="#0a1020"/></linearGradient><radialGradient id="glow"><stop stop-color="#123a63"/><stop offset=".55" stop-color="#2a1f63"/><stop offset="1" stop-color="#0a1020"/></radialGradient></defs><circle class="light" r="50%" fill="url(#glow)"/>${'<path fill="url(#blade)"/>'.repeat(7)}</svg>`
+  : `<svg id="${id}" viewBox="0 0 256 256">${COLORS.map((c) => `<path fill="${c}" opacity=".2"/>`).join("")}</svg>`);
+/* The logo and the two o's of the name are in the page, not in images, so that site.js can move their blades. */
+const logo = () => read("public/icons/logo.svg").trim().replace(/<title>.*?<\/title>/, "").replace("<svg ", '<svg class="mark" aria-hidden="true" ');
+const LOGO = [...logo().matchAll(/fill="(#\w+)"/g)].map((m) => m[1]);
+const o = () => `<svg class="o" viewBox="0 0 256 256">${blades(O.hole, O).map((d, i) => `<path fill="${LOGO[i]}" d="${d}"/>`).join("")}</svg>`;
+const name = () => `<span class="word"><span class="hear">MoodLens</span><span aria-hidden="true">M${o()}${o()}dLens</span> <small>by KacemLabs</small></span>`;
 const rows = () => NAMES.map((n) => `<li class="${n}" data-emotion="${n}"><span class="name">${icon(n)}${title(n)}</span><span class="track"><span class="fill"></span></span><span class="value">0%</span></li>`).join("\n        ");
 
 /* All faces are in the page from the start: changing one <use> would ask the server again on every mood. */
@@ -61,7 +67,7 @@ for (const file of fs.readdirSync(at("site/pages")).sort()) {
   for (let i = 0; i < 2; i++) html = html.replace(/\{\{(\w+)(?::([\w-]+))?\}\}/g, (_, k, v) => {
     if (k === "i") return icon(v);
     if (k === "iris") return iris(v);
-    if (k === "logo") return logo();
+    if (k === "logo") return logo() + name();
     if (!(k in put)) throw new Error(`${file}: nothing for {{${k}}}`);
     return typeof put[k] === "function" ? put[k]() : put[k];
   });
