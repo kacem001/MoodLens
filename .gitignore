@@ -1,0 +1,7 @@
+node_modules/
+.claude/
+.vercel/
+# 300 MB: get it from Kaggle (fer2013)
+fer2013.csv
+# 34 MB: the first model, replaced by training/moodlens_v2.keras
+best_cnn_model.keras

@@ -1,0 +1,68 @@
+{
+  "path": "/about/",
+  "title": "About MoodLens: The Model, the Data and the Results",
+  "description": "How MoodLens was made: a neural network trained on 26,648 faces, tested on pictures it had never seen, running entirely in your browser.",
+  "crumb": "About the project"
+}
+---
+<main class="page wrap" id="main">
+  <h1>About the project</h1>
+  <p class="lead">MoodLens started as a neural network trained in Python. This page explains what it learned from, how good it really is, and how it ended up running inside your browser.</p>
+
+  <section class="part" id="results">
+    <h2>How good is it?</h2>
+    <div class="duo">
+      <div>
+        <p class="big">77.8%</p>
+        <p>That is how often the model agrees with people. Ten people voted on each FER2013 test picture, and the emotion with the most votes counts as the right answer. The model never saw these pictures while learning. Guessing at random would give 14%.</p>
+        <p>FER2013 also has older labels, which disagree with the ten voters on about one picture in three. Against those, the model scores 67.7%. People score about 65% on them, according to the researchers who published the pictures.</p>
+        <p>It is strongest on happiness and surprise, which change the whole face. Quiet expressions are harder: it takes some neutral faces for sad ones, and some fear for surprise.</p>
+      </div>
+      <div>
+        <h3 class="quiet">Correct answers for each emotion</h3>
+        <ul class="recall">{{recall}}</ul>
+        <p class="note">Share of each emotion's test pictures that got the right answer, using the ten people's votes.</p>
+      </div>
+    </div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Table of answers for each emotion">{{confusion}}</div>
+  </section>
+
+  <section class="part">
+    <h2>What it learned from</h2>
+    <div class="duo">
+      <p>FER2013 is a public collection of 35,887 grey faces, 48 by 48 pixels each, gathered for a 2013 research competition. Its labels were combined with <a href="https://github.com/microsoft/FERPlus" target="_blank" rel="noopener">FER+</a>, where ten people voted on every picture. Repeated pictures and copies of test pictures were removed, which left 26,648 faces to learn from. While learning, the pictures were blurred, darkened, tilted and moved, the way real cameras see a face.</p>
+      <p>The collection is uneven: a quarter of the training faces are happy and under 2% show disgust. The labels were given by people looking at a picture, so they describe how a face looks, not what the person felt. The model carries over those limits.</p>
+    </div>
+  </section>
+
+  <section class="part">
+    <h2>The network</h2>
+    <p>A convolutional neural network built and trained with PyTorch: fourteen convolution layers and 2.7 million weights. Pictures get smaller from left to right while the number of patterns grows.</p>
+    <ol class="layers">{{layers}}</ol>
+  </section>
+
+  <section class="part">
+    <h2>From training to your browser</h2>
+    <div class="duo">
+      <div>
+        <p>The usual way is to keep the model on a server and send it every camera picture. That is slow, costs money and means sending your face to someone else's computer. MoodLens does the opposite: it sends the model to you.</p>
+        <p>The trained network is converted into a list of layers and a 5.4 MB file of weights. When you open the page, your browser downloads it, checks that it arrived intact, and runs it with WebAssembly in the background. There is no server to call.</p>
+        <p>The accuracy on this page was measured with the converted model, on the same engine your browser runs. Every face is read twice, once as it is and once mirrored, and the two answers are averaged.</p>
+      </div>
+      <div>
+        <p>A second, much smaller network finds the face first: the short-range detector from Google's MediaPipe, made for selfie cameras and shared under the Apache 2.0 licence.</p>
+        <p>Its output also decides how the face is cut out. The position of the face was measured in 8,225 FER2013 pictures, and live faces are framed the same way, so the model sees what it was trained to see.</p>
+        <p>The calculations use TensorFlow.js, also under Apache 2.0. See <a href="/licenses.txt">all licences</a>. The code is <a href="https://github.com/kacem001/MoodLens" target="_blank" rel="noopener">on GitHub</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="part">
+    <h2>What it can't do</h2>
+    <div class="duo">
+      <p>An expression is not an emotion. People smile when they are nervous and look stern when they concentrate. MoodLens describes the face it sees and nothing more, so it has no place in hiring, health, school or security decisions.</p>
+      <p>Accuracy was measured on FER2013. On a small set of selfies, where 19 people posed the seven expressions, it was lower: 63% with the live camera's correction for each person's relaxed face. Posed fear was nearly always taken for surprise. It has not been measured separately by age, gender or skin tone, and it drops in poor light, from the side, or with a covered face.</p>
+    </div>
+    <div class="go"><a class="btn" href="/">{{i:camera}}Try it yourself</a><a class="btn plain" href="/how-it-works/">Read the guide</a></div>
+  </section>
+</main>

@@ -1,0 +1,60 @@
+{
+  "path": "/how-it-works/",
+  "title": "How to Use MoodLens: Camera, Photos and Fixes",
+  "description": "A picture guide to MoodLens: start the camera, read the seven scores, use a photo, unblock the camera, and see what happens to each frame.",
+  "crumb": "How it works"
+}
+---
+<main class="page wrap" id="main">
+  <h1>How it works</h1>
+  <p class="lead">Four steps to use MoodLens, then a look at what happens to each camera picture. The pictures below were taken from this site.</p>
+
+  <section class="step">
+    <div><h2><b>Step 1</b>Start the camera</h2><p>Press <strong>Start camera</strong>. Your browser asks if this site may use it: choose <strong>Allow</strong>. It asks only the first time.</p><p>The model loads by itself when you open the page. It is a 5.6 MB download, kept by your browser for the next visit.</p></div>
+    <img src="/img/guide/start.webp" alt="The detector before starting: the camera is off and a Start camera button is in the middle" width="1280" height="720">
+  </section>
+
+  <section class="step">
+    <div><h2><b>Step 2</b>Relax, then look at the camera</h2><p>For the first two seconds, keep a relaxed face. MoodLens remembers how your face looks at rest and compares every expression with it, because some people look sad or stern without feeling so.</p><p>A frame finds your face and follows it. The word above it is the strongest emotion right now.</p><ul><li>Move closer if no frame appears.</li><li>Turn toward the light if the reading jumps around.</li><li>On a phone, the arrows button switches between the front and back cameras.</li></ul></div>
+    <picture><source srcset="/img/guide/live-still.webp" media="(prefers-reduced-motion: reduce)"><img src="/img/guide/live.webp" alt="The detector running: the face changes from neutral to happy to surprised and the scores follow" width="960" height="540" loading="lazy"></picture>
+  </section>
+
+  <section class="step">
+    <div><h2><b>Step 3</b>Read the scores</h2><p>The seven scores always add up to 100%. One tall bar means a clear expression. Two or three similar bars mean the model is hesitating.</p><p>The strip under the picture shows the last 30 seconds: the colour is the emotion, the height is how sure the model was. If there is no face, every score goes to 0%.</p></div>
+    <img class="phone" src="/img/guide/phone.webp" alt="The detector on a phone: the camera picture on top and all seven scores under it on the same screen" width="390" height="760" loading="lazy">
+  </section>
+
+  <section class="step">
+    <div><h2><b>Step 4</b>Or use a photo</h2><p>Choose <strong>Photo</strong>, then pick a file, drop one on the page or paste it. JPG, PNG and WebP work everywhere.</p><p>The photo is read inside your browser. It is not uploaded.</p></div>
+    <img src="/img/guide/photo.webp" alt="A photo analysed by the detector, with a frame around the face and its scores" width="1280" height="720" loading="lazy">
+  </section>
+
+  <section class="step" id="blocked">
+    <div><h2>If the camera is blocked</h2><p>When you refuse the camera once, browsers stop asking, and no website can bring the question back. MoodLens then shows the steps for your own browser.</p><ul><li><strong>Chrome and Edge:</strong> use the icon at the left of the address bar and turn Camera on. The camera then starts by itself.</li><li><strong>Safari on iPhone:</strong> open the page menu in the address bar, then Website Settings, then Camera.</li><li><strong>Inside Instagram, Facebook or TikTok:</strong> open the page in your normal browser. Those apps often have no camera access.</li></ul></div>
+    <img src="/img/guide/blocked.webp" alt="The detector when the camera is not allowed, listing the steps to allow it" width="1280" height="720" loading="lazy">
+  </section>
+
+  <section class="part">
+    <h2>What happens to each picture</h2>
+    <p>All of this takes a few hundredths of a second on a normal laptop, then starts again with the newest picture.</p>
+    <ol class="path">
+      <li><img class="smooth" src="/img/guide/path-1.webp" alt="A camera picture with a frame around the face" width="480" height="480" loading="lazy"><h3>Find the face</h3><p>A small detector made for selfie cameras gives the position of the face and eyes.</p></li>
+      <li><img src="/img/guide/path-2.webp" alt="The same face cut out at 48 by 48 grey pixels" width="480" height="480" loading="lazy"><h3>Cut it out</h3><p>The face becomes 48 by 48 grey pixels, framed like the pictures the model learned from.</p></li>
+      <li><img src="/img/guide/path-3.webp" alt="Sixteen versions of the face made by the first layers of the network, each showing different edges" width="480" height="480" loading="lazy"><h3>Look for patterns</h3><p>The network turns it into edges, then shapes. These are 16 of the real patterns it makes for this face.</p></li>
+      <li><img class="smooth" src="/img/guide/path-4.webp" alt="Seven bars, with happy the longest" width="480" height="480" loading="lazy"><h3>Give seven scores</h3><p>The last layer shares 100% between the seven emotions. Recent pictures are blended so the bars stay calm.</p></li>
+    </ol>
+    <p class="note">The face in this guide is not a real person. It is made by averaging hundreds of pictures from the FER2013 collection.</p>
+  </section>
+
+  <section class="part" id="faq">
+    <h2>Questions</h2>
+    <div class="faq">
+      <details><summary>Is my video or photo sent anywhere?{{i:chevron}}</summary><p>No. The model runs inside your browser, and the site's own security rules stop the page from sending data to other servers. You can turn off your internet connection after the page has loaded and it keeps working.</p></details>
+      <details><summary>Why does it get my emotion wrong?{{i:chevron}}</summary><p>It reads one still face at a time, without your voice, your words or what is going on. On test pictures it agrees with people about three times out of four. Big, clear expressions work best; a calm face can look sad to it. <a href="/about/#results">See the full results</a>.</p></details>
+      <details><summary>Does it work on phones?{{i:chevron}}</summary><p>Yes, in current versions of Safari, Chrome, Edge, Firefox and Samsung Internet. Older phones update the scores less often, but the video itself stays smooth.</p></details>
+      <details><summary>Can it read several people at once?{{i:chevron}}</summary><p>No. It follows the largest face and ignores the others.</p></details>
+      <details><summary>The page says the camera is busy. What now?{{i:chevron}}</summary><p>Another app has it. Close video calls, camera apps and other tabs that use it, then press Try again.</p></details>
+    </div>
+    <div class="go"><a class="btn" href="/">{{i:camera}}Open the detector</a><a class="btn plain" href="/contact/">Ask a question</a></div>
+  </section>
+</main>

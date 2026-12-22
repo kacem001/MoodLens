@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>About MoodLens: The Model, the Data and the Results</title>
+  <meta name="description" content="How MoodLens was made: a neural network trained on 26,648 faces, tested on pictures it had never seen, running entirely in your browser.">
+  <link rel="canonical" href="https://moodlens-mu.vercel.app/about/">
+  <meta name="theme-color" content="#070b16">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MoodLens">
+  <meta property="og:title" content="About MoodLens: The Model, the Data and the Results">
+  <meta property="og:description" content="How MoodLens was made: a neural network trained on 26,648 faces, tested on pictures it had never seen, running entirely in your browser.">
+  <meta property="og:url" content="https://moodlens-mu.vercel.app/about/">
+  <meta property="og:image" content="https://moodlens-mu.vercel.app/img/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/sora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/js/site.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MoodLens","item":"https://moodlens-mu.vercel.app/"},{"@type":"ListItem","position":2,"name":"About the project","item":"https://moodlens-mu.vercel.app/about/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap ">
+    <a class="brand" href="/"><svg id="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><path fill="#22d3ee" d="M138.37 88.99L243.42 139.58A116 116 0 0 0 215.50 51.85Z"/><path fill="#3bb9f1" d="M164.96 111.79L190.91 225.46A116 116 0 0 0 242.10 148.93Z"/><path fill="#549ff3" d="M163.72 146.79L91.02 237.95A116 116 0 0 0 182.77 230.26Z"/><path fill="#6e85f5" d="M135.58 167.64L18.98 167.64A116 116 0 0 0 82.20 234.58Z"/><path fill="#8b5cf6" d="M101.73 158.64L29.04 67.48A116 116 0 0 0 16.12 158.64Z"/><path fill="#6e85f5" d="M87.66 126.57L113.61 12.90A116 116 0 0 0 34.29 59.63Z"/><path fill="#3bb9f1" d="M103.97 95.57L209.02 44.98A116 116 0 0 0 123.02 12.11Z"/></svg><span>MoodLens <small>by KacemLabs</small></span></a>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="/">Detector</a>
+      <a href="/how-it-works/">How it works</a>
+      <a aria-current="page" href="/about/">About</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <a class="btn small donate" href="https://ko-fi.com/kacemlabs" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="/icons/icons.svg#heart"/></svg><span>Donate</span></a>
+    <button id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="links"><svg class="i" aria-hidden="true"><use href="/icons/icons.svg#menu"/></svg><svg class="i" aria-hidden="true"><use href="/icons/icons.svg#close"/></svg></button>
+  </div>
+</header>
+<main class="page wrap" id="main">
+  <h1>About the project</h1>
+  <p class="lead">MoodLens started as a neural network trained in Python. This page explains what it learned from, how good it really is, and how it ended up running inside your browser.</p>
+
+  <section class="part" id="results">
+    <h2>How good is it?</h2>
+    <div class="duo">
+      <div>
+        <p class="big">77.8%</p>
+        <p>That is how often the model agrees with people. Ten people voted on each FER2013 test picture, and the emotion with the most votes counts as the right answer. The model never saw these pictures while learning. Guessing at random would give 14%.</p>
+        <p>FER2013 also has older labels, which disagree with the ten voters on about one picture in three. Against those, the model scores 67.7%. People score about 65% on them, according to the researchers who published the pictures.</p>
+        <p>It is strongest on happiness and surprise, which change the whole face. Quiet expressions are harder: it takes some neutral faces for sad ones, and some fear for surprise.</p>
+      </div>
+      <div>
+        <h3 class="quiet">Correct answers for each emotion</h3>
+        <ul class="recall"><li class="happy"><span class="name"><svg class="i" aria-hidden="true"><use href="/icons/icons.svg#happy"/></svg>Happy</span><svg class="b" aria-hidden="true"><rect width="89%" height="100%" rx="4" fill="#facc15"/></svg><span class="value">89%</span></li><li class="surprise"><span class="name"><svg class="i" aria-hidden="true"><use href="/icons/icons.svg#surprise"/></svg>Surprise</span><svg class="b" aria-hidden="true"><rect width="85%" height="100%" rx="4" fill="#f472b6"/></svg><span class="value">85%</span></li><li class="angry"><span class="name"><svg class="i" aria-hidden="true"><use href="/icons/icons.svg#angry"/></svg>Angry</span><svg class="b" aria-hidden="true"><rect width="77%" height="100%" rx="4" fill="#ef4444"/></svg><span class="value">77%</span></li><li class="sad"><span class="name"><svg class="i" aria-hidden="true"><use href="/icons/icons.svg#sad"/></svg>Sad</span><svg class="b" aria-hidden="true"><rect width="74%" height="100%" rx="4" fill="#60a5fa"/></svg><span class="value">74%</span></li><li class="disgust"><span class="name"><svg class="i" aria-hidden="true"><use href="/icons/icons.svg#disgust"/></svg>Disgust</span><svg class="b" aria-hidden="true"><rect width="70%" height="100%" rx="4" fill="#84cc16"/></svg><span class="value">70%</span></li><li class="fear"><span class="name"><svg class="i" aria-hidden="true"><use href="/icons/icons.svg#fear"/></svg>Fear</span><svg class="b" aria-hidden="true"><rect width="70%" height="100%" rx="4" fill="#a78bfa"/></svg><span class="value">70%</span></li><li class="neutral"><span class="name"><svg class="i" aria-hidden="true"><use href="/icons/icons.svg#neutral"/></svg>Neutral</span><svg class="b" aria-hidden="true"><rect width="69%" height="100%" rx="4" fill="#94a3b8"/></svg><span class="value">69%</span></li></ul>
+        <p class="note">Share of each emotion's test pictures that got the right answer, using the ten people's votes.</p>
+      </div>
+    </div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Table of answers for each emotion"><table class="grid7"><caption>Each row is the emotion most of the ten people chose and shows, out of 100 pictures, what the model answered. Bright squares on the diagonal are correct answers.</caption><thead><tr><td></td><th scope="col"><svg class="i" aria-hidden="true"><use href="/icons/icons.svg#angry"/></svg><span>Angry</span></th><th scope="col"><svg class="i" aria-hidden="true"><use href="/icons/icons.svg#disgust"/></svg><span>Disgust</span></th><th scope="col"><svg class="i" aria-hidden="true"><use href="/icons/icons.svg#fear"/></svg><span>Fear</span></th><th scope="col"><svg class="i" aria-hidden="true"><use href="/icons/icons.svg#happy"/></svg><span>Happy</span></th><th scope="col"><svg class="i" aria-hidden="true"><use href="/icons/icons.svg#sad"/></svg><span>Sad</span></th><th scope="col"><svg class="i" aria-hidden="true"><use href="/icons/icons.svg#surprise"/></svg><span>Surprise</span></th><th scope="col"><svg class="i" aria-hidden="true"><use href="/icons/icons.svg#neutral"/></svg><span>Neutral</span></th></tr></thead><tbody><tr><th scope="row">Angry</th><td class="h7">77</td><td class="h0">5</td><td class="h0">6</td><td class="h0">2</td><td class="h0">3</td><td class="h0">2</td><td class="h0">4</td></tr><tr><th scope="row">Disgust</th><td class="h1">15</td><td class="h7">70</td><td class="h0">9</td><td class="h0">0</td><td class="h0">0</td><td class="h0">3</td><td class="h0">3</td></tr><tr><th scope="row">Fear</th><td class="h0">3</td><td class="h0">3</td><td class="h7">70</td><td class="h0">1</td><td class="h0">7</td><td class="h1">16</td><td class="h0">1</td></tr><tr><th scope="row">Happy</th><td class="h0">2</td><td class="h0">0</td><td class="h0">1</td><td class="h8">89</td><td class="h0">1</td><td class="h0">4</td><td class="h0">2</td></tr><tr><th scope="row">Sad</th><td class="h0">4</td><td class="h0">3</td><td class="h0">7</td><td class="h0">2</td><td class="h7">74</td><td class="h0">1</td><td class="h0">8</td></tr><tr><th scope="row">Surprise</th><td class="h0">3</td><td class="h0">1</td><td class="h0">8</td><td class="h0">1</td><td class="h0">2</td><td class="h8">85</td><td class="h0">2</td></tr><tr><th scope="row">Neutral</th><td class="h0">6</td><td class="h0">1</td><td class="h0">4</td><td class="h0">3</td><td class="h1">16</td><td class="h0">2</td><td class="h6">69</td></tr></tbody></table></div>
+  </section>
+
+  <section class="part">
+    <h2>What it learned from</h2>
+    <div class="duo">
+      <p>FER2013 is a public collection of 35,887 grey faces, 48 by 48 pixels each, gathered for a 2013 research competition. Its labels were combined with <a href="https://github.com/microsoft/FERPlus" target="_blank" rel="noopener">FER+</a>, where ten people voted on every picture. Repeated pictures and copies of test pictures were removed, which left 26,648 faces to learn from. While learning, the pictures were blurred, darkened, tilted and moved, the way real cameras see a face.</p>
+      <p>The collection is uneven: a quarter of the training faces are happy and under 2% show disgust. The labels were given by people looking at a picture, so they describe how a face looks, not what the person felt. The model carries over those limits.</p>
+    </div>
+  </section>
+
+  <section class="part">
+    <h2>The network</h2>
+    <p>A convolutional neural network built and trained with PyTorch: fourteen convolution layers and 2.7 million weights. Pictures get smaller from left to right while the number of patterns grows.</p>
+    <ol class="layers"><li><svg viewBox="0 0 160 150" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><rect x="4" y="52" width="94" height="94" rx="3" fill="#0b1120" stroke="rgb(34 211 238)" stroke-width="1.5"/></svg><b>Input</b>48 × 48, grey</li><li><svg viewBox="0 0 160 150" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><rect x="4" y="52" width="94" height="94" rx="3" fill="#0b1120" stroke="rgb(55 187 240)" stroke-width="1.5"/></svg><b>Two convolutions</b>32 patterns, 48 × 48</li><li><svg viewBox="0 0 160 150" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><rect x="11" y="75" width="64" height="64" rx="3" fill="#0b1120" stroke="rgb(76 163 241)" stroke-width="1.5"/><rect x="4" y="82" width="64" height="64" rx="3" fill="#0b1120" stroke="rgb(76 163 241)" stroke-width="1.5"/></svg><b>Four convolutions</b>64 patterns, 24 × 24</li><li><svg viewBox="0 0 160 150" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><rect x="25" y="76" width="49" height="49" rx="3" fill="#0b1120" stroke="rgb(97 140 243)" stroke-width="1.5"/><rect x="18" y="83" width="49" height="49" rx="3" fill="#0b1120" stroke="rgb(97 140 243)" stroke-width="1.5"/><rect x="11" y="90" width="49" height="49" rx="3" fill="#0b1120" stroke="rgb(97 140 243)" stroke-width="1.5"/><rect x="4" y="97" width="49" height="49" rx="3" fill="#0b1120" stroke="rgb(97 140 243)" stroke-width="1.5"/></svg><b>Four convolutions</b>128 patterns, 12 × 12</li><li><svg viewBox="0 0 160 150" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><rect x="53" y="55.5" width="41.5" height="41.5" rx="3" fill="#0b1120" stroke="rgb(118 116 244)" stroke-width="1.5"/><rect x="46" y="62.5" width="41.5" height="41.5" rx="3" fill="#0b1120" stroke="rgb(118 116 244)" stroke-width="1.5"/><rect x="39" y="69.5" width="41.5" height="41.5" rx="3" fill="#0b1120" stroke="rgb(118 116 244)" stroke-width="1.5"/><rect x="32" y="76.5" width="41.5" height="41.5" rx="3" fill="#0b1120" stroke="rgb(118 116 244)" stroke-width="1.5"/><rect x="25" y="83.5" width="41.5" height="41.5" rx="3" fill="#0b1120" stroke="rgb(118 116 244)" stroke-width="1.5"/><rect x="18" y="90.5" width="41.5" height="41.5" rx="3" fill="#0b1120" stroke="rgb(118 116 244)" stroke-width="1.5"/><rect x="11" y="97.5" width="41.5" height="41.5" rx="3" fill="#0b1120" stroke="rgb(118 116 244)" stroke-width="1.5"/><rect x="4" y="104.5" width="41.5" height="41.5" rx="3" fill="#0b1120" stroke="rgb(118 116 244)" stroke-width="1.5"/></svg><b>Four convolutions</b>256 patterns, 6 × 6</li><li><svg viewBox="0 0 160 150" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><rect x="4" y="133" width="48" height="11" rx="2" fill="#94a3b8"/><rect x="4" y="120" width="48" height="11" rx="2" fill="#f472b6"/><rect x="4" y="107" width="48" height="11" rx="2" fill="#60a5fa"/><rect x="4" y="94" width="48" height="11" rx="2" fill="#facc15"/><rect x="4" y="81" width="48" height="11" rx="2" fill="#a78bfa"/><rect x="4" y="68" width="48" height="11" rx="2" fill="#84cc16"/><rect x="4" y="55" width="48" height="11" rx="2" fill="#ef4444"/></svg><b>Answer</b>7 scores</li></ol>
+  </section>
+
+  <section class="part">
+    <h2>From training to your browser</h2>
+    <div class="duo">
+      <div>
+        <p>The usual way is to keep the model on a server and send it every camera picture. That is slow, costs money and means sending your face to someone else's computer. MoodLens does the opposite: it sends the model to you.</p>
+        <p>The trained network is converted into a list of layers and a 5.4 MB file of weights. When you open the page, your browser downloads it, checks that it arrived intact, and runs it with WebAssembly in the background. There is no server to call.</p>
+        <p>The accuracy on this page was measured with the converted model, on the same engine your browser runs. Every face is read twice, once as it is and once mirrored, and the two answers are averaged.</p>
+      </div>
+      <div>
+        <p>A second, much smaller network finds the face first: the short-range detector from Google's MediaPipe, made for selfie cameras and shared under the Apache 2.0 licence.</p>
+        <p>Its output also decides how the face is cut out. The position of the face was measured in 8,225 FER2013 pictures, and live faces are framed the same way, so the model sees what it was trained to see.</p>
+        <p>The calculations use TensorFlow.js, also under Apache 2.0. See <a href="/licenses.txt">all licences</a>. The code is <a href="https://github.com/kacem001/MoodLens" target="_blank" rel="noopener">on GitHub</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="part">
+    <h2>What it can't do</h2>
+    <div class="duo">
+      <p>An expression is not an emotion. People smile when they are nervous and look stern when they concentrate. MoodLens describes the face it sees and nothing more, so it has no place in hiring, health, school or security decisions.</p>
+      <p>Accuracy was measured on FER2013. On a small set of selfies, where 19 people posed the seven expressions, it was lower: 63% with the live camera's correction for each person's relaxed face. Posed fear was nearly always taken for surprise. It has not been measured separately by age, gender or skin tone, and it drops in poor light, from the side, or with a covered face.</p>
+    </div>
+    <div class="go"><a class="btn" href="/"><svg class="i" aria-hidden="true"><use href="/icons/icons.svg#camera"/></svg>Try it yourself</a><a class="btn plain" href="/how-it-works/">Read the guide</a></div>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap ">
+    <div class="foot-top">
+      <div>
+        <a class="brand" href="/"><img src="/icons/logo.svg" alt="" width="40" height="40" loading="lazy"><span>MoodLens <small>by KacemLabs</small></span></a>
+        <p>MoodLens guesses the expression on a face. It does not know what someone feels, so don't use it to judge people or make decisions about them.</p>
+      </div>
+      <nav aria-labelledby="f1"><h2 id="f1">MoodLens</h2><ul><li><a href="/">Detector</a></li><li><a href="/how-it-works/">How it works</a></li><li><a aria-current="page" href="/about/">About the project</a></li></ul></nav>
+      <nav aria-labelledby="f2"><h2 id="f2">Help and rules</h2><ul><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms of use</a></li></ul></nav>
+    </div>
+    <div class="foot-end">
+      <p>© 2026 MoodLens</p>
+      <p>Made by <a href="https://kacem-el-amine-latrach.vercel.app/" target="_blank" rel="noopener author">Kacem El Amine Latrach</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

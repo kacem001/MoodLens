@@ -1,0 +1,10 @@
+*.keras
+*.csv
+*.ipynb
+node_modules
+tools
+site
+src
+tests
+training
+README.md

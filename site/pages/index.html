@@ -1,0 +1,82 @@
+{
+  "path": "/",
+  "title": "MoodLens: Live Facial Emotion Detector, Free and Private",
+  "description": "Read facial expressions live with your camera or from a photo. MoodLens recognises seven emotions on your own device. Free, and nothing is uploaded.",
+  "wide": true,
+  "script": "/js/detector.js",
+  "schema": {"@context":"https://schema.org","@type":"WebApplication","name":"MoodLens","url":"{{url}}","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript and WebAssembly","description":"Facial emotion detector that runs in the browser, with a live camera or a photo.","image":"{{origin}}/img/share.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Kacem El Amine Latrach","url":"https://kacem-el-amine-latrach.vercel.app/","sameAs":["https://www.linkedin.com/in/latrach-kacem-el-amine/","https://github.com/kacem001"]}}
+}
+---
+<main id="main">
+  <div class="app wrap wide">
+    <div class="tools">
+      <h1>Facial emotion detector</h1>
+      <div class="switch" role="group" aria-label="Source">
+        <button type="button" id="toLive" aria-pressed="true">{{i:camera}}<span>Live camera</span></button>
+        <button type="button" id="toPhoto" aria-pressed="false">{{i:photo}}<span>Photo</span></button>
+      </div>
+    </div>
+
+    <section class="view" aria-label="Picture">
+      <div class="stage" id="stage">
+        <video id="video" class="mirror" muted playsinline autoplay disablepictureinpicture aria-label="Your camera"></video>
+        <canvas id="still" aria-hidden="true" hidden></canvas>
+        <img id="photo" alt="The photo you chose" hidden>
+        <canvas id="overlay" aria-hidden="true"></canvas>
+        <div class="lensBox" aria-hidden="true">{{iris:lens}}</div>
+        <p class="status" id="status">Camera off</p>
+        <div class="controls" id="controls" hidden>
+          <label id="whichBox" hidden><span class="quiet">Camera</span><select id="which"></select></label>
+          <button class="btn plain" type="button" id="flip" hidden>{{i:flip}}<span>Other camera</span></button>
+          <button class="btn plain" type="button" id="stop" hidden>{{i:camera-off}}<span>Stop camera</span></button>
+        </div>
+        <p class="hint" id="hint" hidden>No face in view</p>
+        <div class="cover" id="cover">
+          <h2 id="coverTitle">Camera is off</h2>
+          <p id="coverText">Start it to see your expression read live. Nothing leaves your device.</p>
+          <ol id="steps" hidden></ol>
+          <div class="acts">
+            <button class="btn" type="button" id="start">{{i:camera}}<span id="startText">Start camera</span></button>
+            <button class="btn plain" type="button" id="usePhoto" hidden>{{i:photo}}Use a photo</button>
+          </div>
+          <noscript><p>MoodLens needs JavaScript to read the camera. Turn it on and reload the page.</p></noscript>
+        </div>
+        <div id="photoBox" hidden>
+          <div class="drop" id="drop">
+            <h2>Drop a photo here</h2>
+            <p>One clear face looking forward works best. The photo stays on your device.</p>
+            <button class="btn" type="button" id="choose">{{i:upload}}Choose a photo</button>
+          </div>
+          <button class="btn plain small another" type="button" id="another" hidden>{{i:photo}}Another photo</button>
+          <p class="photoError" id="photoError" role="alert" hidden></p>
+          <input type="file" id="file" accept="image/*" hidden>
+        </div>
+      </div>
+      <div class="past"><span>Last 30 seconds</span><canvas id="past" role="img" aria-label="Strongest emotion over the last 30 seconds"></canvas></div>
+    </section>
+
+    <section class="results idle" id="results" aria-label="Emotion analysis">
+      <div class="now">
+        <div class="moodBox" aria-hidden="true">{{iris:mood}}{{faces}}</div>
+        <div class="say"><h2 id="top">Camera off</h2><p id="sure">Start the camera to begin</p></div>
+      </div>
+      <ul class="rows">
+        {{rows}}
+      </ul>
+      <div class="sees"><canvas id="input" width="48" height="48" aria-hidden="true"></canvas><div><b>What the model sees</b>Your face, 48 by 48 pixels, in grey.</div></div>
+      <p class="quiet" id="spoken" role="status"></p>
+    </section>
+  </div>
+
+  <div class="wrap wide">
+    <section class="part">
+      <h2>For a good reading</h2>
+      <ul class="tips">
+        <li>{{i:light}}<h3>Light your face</h3><p>Sit facing a window or a lamp, not with your back to it.</p></li>
+        <li>{{i:person}}<h3>Look at the camera</h3><p>Keep your eyes, brows and mouth uncovered.</p></li>
+        <li>{{i:people}}<h3>One person at a time</h3><p>With several faces, MoodLens follows the largest.</p></li>
+      </ul>
+      <div class="go"><a class="btn plain" href="/how-it-works/">Read the full guide</a></div>
+    </section>
+  </div>
+</main>
